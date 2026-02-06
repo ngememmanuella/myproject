@@ -1,0 +1,61 @@
+{% extends "myapp/base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<h2>Welcome to the Student Registration System!</h2>
+<p>Quick actions:</p>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 30px;">
+    
+    <!-- Students Card -->
+    <a href="{% url 'students_list' %}" style="text-decoration: none;">
+        <div style="background-color: #4CAF50; color: white; padding: 25px; border-radius: 10px; text-align: center; transition: transform 0.2s;">
+            <h3>📋 Students</h3>
+            <p>View all students</p>
+        </div>
+    </a>
+
+    <!-- Courses Card ✅ NEW -->
+    <a href="{% url 'courses_list' %}" style="text-decoration: none;">
+        <div style="background-color: #9b59b6; color: white; padding: 25px; border-radius: 10px; text-align: center; transition: transform 0.2s;">
+            <h3>📚 Courses</h3>
+            <p>View & manage courses</p>
+        </div>
+    </a>
+
+    <!-- Registrations Card -->
+    <a href="{% url 'registrations' %}" style="text-decoration: none;">
+        <div style="background-color: #00a8ff; color: white; padding: 25px; border-radius: 10px; text-align: center; transition: transform 0.2s;">
+            <h3>📝 Registrations</h3>
+            <p>View course registrations</p>
+        </div>
+    </a>
+
+    <!-- Excel Export Card -->
+    <a href="{% url 'export_registrations_excel' %}" style="text-decoration: none;">
+        <div style="background-color: #fbc531; color: white; padding: 25px; border-radius: 10px; text-align: center; transition: transform 0.2s;">
+            <h3>📤 Export Excel</h3>
+            <p>Download registrations in Excel</p>
+        </div>
+    </a>
+
+    <!-- PDF Export Card -->
+    <a href="{% url 'export_registrations_pdf' %}" style="text-decoration: none;">
+        <div style="background-color: #e84118; color: white; padding: 25px; border-radius: 10px; text-align: center; transition: transform 0.2s;">
+            <h3>📄 Export PDF</h3>
+            <p>Download registrations in PDF</p>
+        </div>
+    </a>
+
+</div>
+
+<script>
+    const cards = document.querySelectorAll('div[style*="border-radius"]');
+    cards.forEach(card => {
+        card.addEventListener('mouseover', () => { card.style.transform = "scale(1.05)"; });
+        card.addEventListener('mouseout', () => { card.style.transform = "scale(1)"; });
+    });
+</script>
+{% endblock %}
+

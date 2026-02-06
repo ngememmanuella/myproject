@@ -1,0 +1,20 @@
+{% extends 'myapp/base.html' %}
+
+{% block title %}Courses{% endblock %}
+
+{% block content %}
+<h2>All Courses</h2>
+
+<a href="{% url 'add_course' %}" class="btn btn-success">+ Add New Course</a>
+
+<ul>
+    {% for course in courses %}
+        <li>{{ course.name }} ({{ course.code }})</li>
+    {% empty %}
+        <li>No courses found.</li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'home' %}">← Back to Home</a>
+{% endblock %}
+

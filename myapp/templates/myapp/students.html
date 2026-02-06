@@ -1,0 +1,32 @@
+{% extends "myapp/base.html" %}
+
+{% block title %}Students{% endblock %}
+
+{% block content %}
+<h2>📋 Students List</h2>
+<p>All registered students:</p>
+
+<table style="width:100%; border-collapse: collapse; margin-top: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+    <thead style="background-color: #00a8ff; color: white;">
+        <tr>
+            <th style="padding: 12px; text-align: left;">Name</th>
+            <th style="padding: 12px; text-align: left;">Email</th>
+            <th style="padding: 12px; text-align: left;">Matricule</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for student in students %}
+        <tr style="background-color: {% cycle '#f5f6fa' '#e1e4e8' %};">
+            <td style="padding: 10px;">{{ student.name }}</td>
+            <td style="padding: 10px;">{{ student.email }}</td>
+            <td style="padding: 10px;">{{ student.matricule }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3" style="padding: 10px; text-align:center;">No students registered yet.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+
